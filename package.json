@@ -1,0 +1,25 @@
+{
+  "private": true,
+  "workspaces": [
+    "wms-shell",
+    "wms-inbound",
+    "wms-outbound",
+    "wms-shared"
+  ],
+  "scripts": {
+    "build": "yarn workspace wms-shared run build && yarn workspace wms-inbound run build && yarn workspace wms-outbound run build && yarn workspace wms-shell run build",
+    "build:dev": "yarn workspace wms-shared run build && yarn workspace wms-inbound run build && yarn workspace wms-outbound run build && yarn workspace wms-shell run build:dev",
+    "build:prod": "yarn workspace wms-shared run build && yarn workspace wms-inbound run build && yarn workspace wms-outbound run build && yarn workspace wms-shell run build:prod",
+    "build:micro": "yarn workspace wms-shared run build && yarn workspace wms-inbound run build && yarn workspace wms-outbound run build",
+    "dev": "echo '🚀 Starting hybrid development (micro-frontends in preview, shell in dev)...' && yarn build:micro && yarn preview:micro & sleep 3 && yarn dev:shell",
+    "dev:all": "echo '⚠️  Attempting full dev mode (may have federation issues)...' && yarn workspace wms-shared run dev & yarn workspace wms-inbound run dev & yarn workspace wms-outbound run dev & sleep 5 && yarn workspace wms-shell run dev",
+    "dev:micro": "yarn workspace wms-shared run dev & yarn workspace wms-inbound run dev & yarn workspace wms-outbound run dev",
+    "dev:shell": "yarn workspace wms-shell run dev",
+    "preview:micro": "yarn workspace wms-shared run preview & yarn workspace wms-inbound run preview & yarn workspace wms-outbound run preview",
+    "rebuild:shared": "yarn workspace wms-shared run build",
+    "rebuild:inbound": "yarn workspace wms-inbound run build", 
+    "rebuild:outbound": "yarn workspace wms-outbound run build",
+    "lint": "yarn workspace wms-shell run lint && yarn workspace wms-inbound run lint && yarn workspace wms-outbound run lint && yarn workspace wms-shared run lint",
+    "clean": "rm -rf wms-shell/dist wms-inbound/dist wms-outbound/dist wms-shared/dist"
+  }
+}
